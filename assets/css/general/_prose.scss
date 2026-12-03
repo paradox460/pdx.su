@@ -104,12 +104,25 @@ code {
   font-family: var(--font-mono);
   font-feature-settings: "calt";
   color: var(--base0d);
+  hyphens: none;
 }
 
 .codeblock code {
   &::before,
   &::after {
     content: "";
+  }
+}
+
+article#content {
+  :is(p:not(:has(img)), li, dd) {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  :is(.footnotes, section[role="doc-endnotes"]) :is(p, li) {
+    text-align: start;
+    hyphens: manual;
   }
 }
 

@@ -7,6 +7,7 @@
       "dependencies": {
         "baseline-browser-mapping": "^2.11.39",
         "caniuse-lite": "^1.0.30001826",
+        "justif": "^0.9.2",
         "lit": "^3.3.3",
         "lodash": "4.18.1",
       },
@@ -310,6 +311,8 @@
     "is-glob": ["is-glob@4.0.3", "", { "dependencies": { "is-extglob": "^2.1.1" } }, "sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg=="],
 
     "is-number": ["is-number@7.0.0", "", {}, "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng=="],
+
+    "justif": ["justif@0.9.2", "", {}, "sha512-fs2BBnovpOSVOe4ik7Hbsl37ql2c1Nvd6g+z9uTXUGoLK0eGkXvTJP4qqqmtfhFAK092H2aW6uSg2wbv8+W6Cg=="],
 
     "lit": ["lit@3.3.3", "", { "dependencies": { "@lit/reactive-element": "^2.1.0", "lit-element": "^4.2.0", "lit-html": "^3.3.0" } }, "sha512-fycuvZg/hkpozL00lm1pEJH5nN/lr9ZXd6mJI2HSN4+Bzc+LDNdEApJ6HFbPkdFNHLvOplIIuJvxkS4XUxqirw=="],
 

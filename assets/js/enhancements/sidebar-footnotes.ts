@@ -1,4 +1,7 @@
 import debounce from "lodash/debounce";
+import type { DebouncedFunc } from "lodash";
+
+const refSelector = ".footnote-ref a, a[id^='fnref']";
 
 export default class SidebarFootnotes {
   private footnotesElem: HTMLElement = document.querySelector(
@@ -16,6 +19,10 @@ export default class SidebarFootnotes {
 
       this.hoverHighlight();
     }
+  }
+
+  reposition() {
+    if (this.footnotesElem) this.handleResize(this.matcher);
   }
 
   private handleResize({ matches: enabled }) {
@@ -46,30 +53,46 @@ export default class SidebarFootnotes {
   }
 
   private hoverHighlight() {
-    for (let el of document.querySelectorAll(
-      ".footnote-ref a, a[id^='fnref']",
-    )) {
+    const handlers = new Map<
+      string,
+      { enter: DebouncedFunc<() => void>; leave: DebouncedFunc<() => void> }
+    >();
+    for (let el of document.querySelectorAll(refSelector)) {
       const footnoteId = el.getAttribute("href");
       const footnote: HTMLElement = footnoteId && document.querySelector(footnoteId);
-      if (!footnote) continue;
-      const debouncedEnter = debounce(
-        () => {
-          footnote.dataset.hover = "";
-        },
-        100,
-        { leading: true },
-      );
-      const debouncedLeave = debounce(() => {
-        delete footnote.dataset.hover;
-      }, 100);
-      el.addEventListener("mouseenter", () => {
-        debouncedLeave.cancel();
-        debouncedEnter();
-      });
-      el.addEventListener("mouseleave", () => {
-        debouncedEnter.cancel();
-        debouncedLeave();
+      if (!footnote || handlers.has(footnoteId)) continue;
+      handlers.set(footnoteId, {
+        enter: debounce(
+          () => {
+            footnote.dataset.hover = "";
+          },
+          100,
+          { leading: true },
+        ),
+        leave: debounce(() => {
+          delete footnote.dataset.hover;
+        }, 100),
       });
     }
+
+    // Delegated: Justif re-renders paragraphs as clones, dropping listeners
+    // attached to the refs themselves.
+    const handlersFor = (e: MouseEvent) => {
+      const ref = (e.target as Element).closest?.(refSelector);
+      if (!ref || ref.contains(e.relatedTarget as Node | null)) return;
+      return handlers.get(ref.getAttribute("href"));
+    };
+    document.addEventListener("mouseover", (e) => {
+      const h = handlersFor(e);
+      if (!h) return;
+      h.leave.cancel();
+      h.enter();
+    });
+    document.addEventListener("mouseout", (e) => {
+      const h = handlersFor(e);
+      if (!h) return;
+      h.enter.cancel();
+      h.leave();
+    });
   }
 }
