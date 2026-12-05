@@ -15,12 +15,12 @@ config :tableau, :config,
   converters: [
     crv: Pdx.Converters.CarveConverter,
     dj: Pdx.Converters.DjotConverter,
-    md: Pdx.Converters.MDExConverter
+    md: Pdx.Converters.MarkdownConverter
   ]
 
 syntax_highlight = [engine: :lumis, opts: [formatter: :html_linked]]
 
-config :tableau, Pdx.Converters.MDExConverter,
+config :tableau, Pdx.Converters.MarkdownConverter,
   extension: [
     alerts: true,
     autolink: true,
@@ -40,11 +40,11 @@ config :tableau, Pdx.Converters.MDExConverter,
   syntax_highlight: syntax_highlight
 
 config :tableau, Pdx.Converters.DjotConverter, syntax_highlight: syntax_highlight
-config :tableau, Pdx.Converters.CarveConverter, syntax_highlight: syntax_highlight, extensions: [
-  :details,
-  :smart_quotes,
-  heading_permalinks: [symbol: "#", show_on_hover: true]
-]
+
+config :tableau, Pdx.Converters.CarveConverter,
+  extensions: [:details, :smart_quotes, heading_permalinks: [symbol: "#", show_on_hover: true]],
+  render: [raw_html: true],
+  syntax_highlight: syntax_highlight
 
 config :tableau, :assets, bun: ~w[--cwd assets watch]
 

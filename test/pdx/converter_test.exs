@@ -3,13 +3,13 @@ defmodule Pdx.ConverterTest do
   use ExUnit.Case, async: false
 
   alias Pdx.Converter
-  alias Pdx.Converters.{CarveConverter, DjotConverter, MDExConverter}
+  alias Pdx.Converters.{CarveConverter, DjotConverter, MarkdownConverter}
 
   describe "toc/2" do
-    test "MDEx ids match rendered headings, including duplicates and inline code" do
+    test "Markdown ids match rendered headings, including duplicates and inline code" do
       source = "## Foo\n\n## Foo\n\n### Using `mix` here\n\n# Foo\n"
-      toc = Converter.toc(MDExConverter, Converter.document(MDExConverter, source))
-      html = MDExConverter.convert(source)
+      toc = Converter.toc(MarkdownConverter, Converter.document(MarkdownConverter, source))
+      html = MarkdownConverter.convert(source)
 
       assert [%{id: "foo", depth: 2}, %{id: "foo-1", depth: 2}, third] = toc
       assert %{text: "Using mix here", depth: 3} = third
@@ -36,6 +36,13 @@ defmodule Pdx.ConverterTest do
       assert Enum.map(toc, & &1.depth) == [2, 2, 2, 3]
       for %{id: id} <- toc, do: assert(html =~ ~s(id="#{id}"))
     end
+
+    test "Carve prefers an authored heading id" do
+      source = "{#custom}\n## Custom heading\n"
+      toc = Converter.toc(CarveConverter, Converter.document(CarveConverter, source))
+      assert [%{id: "custom", text: "Custom heading", depth: 2}] = toc
+      assert CarveConverter.convert(source) =~ ~s(id="custom")
+    end
   end
 
   describe "netlify image rewrite" do
@@ -51,7 +58,7 @@ defmodule Pdx.ConverterTest do
       end)
     end
 
-    for engine <- [MDExConverter, DjotConverter, CarveConverter] do
+    for engine <- [MarkdownConverter, DjotConverter, CarveConverter] do
       test "rewrites local post images only (#{inspect(engine)})" do
         html =
           unquote(engine).convert("![a](/postimages/a.png) ![b](https://example.com/b.png)\n")
@@ -78,8 +85,8 @@ defmodule Pdx.ConverterTest do
       assert html =~ "l-highlighted"
     end
 
-    test "MDEx fenced code uses Lumis linked HTML" do
-      html = MDExConverter.convert("```elixir\nIO.puts(1)\n```\n")
+    test "Markdown fenced code uses Lumis linked HTML" do
+      html = MarkdownConverter.convert("```elixir\nIO.puts(1)\n```\n")
       assert html =~ ~s(<pre class="lumis)
       assert html =~ "l-line"
     end

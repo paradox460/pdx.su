@@ -1,10 +1,13 @@
 defmodule Pdx.Extensions.MetadataTest do
   use ExUnit.Case, async: true
 
-  alias Pdx.Converters.{CarveConverter, MDExConverter}
+  alias Pdx.Converters.{CarveConverter, MarkdownConverter}
 
   defp description(markdown) do
-    post = %{engine: MDExConverter, document: Pdx.Converter.document(MDExConverter, markdown)}
+    post = %{
+      engine: MarkdownConverter,
+      document: Pdx.Converter.document(MarkdownConverter, markdown)
+    }
 
     {:ok, %{posts: [%{metadata: %{description: description}}]}} =
       Pdx.Extensions.Metadata.pre_build(%{posts: [post]})
@@ -26,7 +29,7 @@ defmodule Pdx.Extensions.MetadataTest do
              "Use e.g. version 1.5 here. Then more…"
   end
 
-  test "Carve image uses src" do
+  test "Carve image uses url" do
     post = %{
       engine: CarveConverter,
       document: Pdx.Converter.document(CarveConverter, "![a](/postimages/a.png)\n")
@@ -34,5 +37,13 @@ defmodule Pdx.Extensions.MetadataTest do
 
     {:ok, %{posts: [%{metadata: metadata}]}} = Pdx.Extensions.Metadata.pre_build(%{posts: [post]})
     assert metadata.image == "https://pdx.su/postimages/a.png"
+  end
+
+  test "Carve description skips a leading captioned figure" do
+    source = "![a](/postimages/a.png)\n^ The caption\n\nBody text.\n"
+    post = %{engine: CarveConverter, document: Pdx.Converter.document(CarveConverter, source)}
+
+    {:ok, %{posts: [%{metadata: metadata}]}} = Pdx.Extensions.Metadata.pre_build(%{posts: [post]})
+    assert metadata.description == "Body text."
   end
 end

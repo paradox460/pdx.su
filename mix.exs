@@ -5,7 +5,7 @@ defmodule Pdx.MixProject do
     [
       app: :pdx,
       version: "0.1.0",
-      elixir: "~> 1.16",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
@@ -21,9 +21,7 @@ defmodule Pdx.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:carvex, "~> 0.0.1"},
       {:date_time_parser, "~> 1.3"},
-      {:djot, "~> 1.0"},
       {:lumis, "~> 0.10"},
       {:lumis_wasm_bash, "~> 0.26"},
       {:lumis_wasm_comment, "~> 0.26"},
@@ -39,7 +37,10 @@ defmodule Pdx.MixProject do
       {:lumis_wasm_typescript, "~> 0.26"},
       {:lumis_wasm_vue, "~> 0.26"},
       {:lumis_wasm_yaml, "~> 0.26"},
-      {:mdex, "~> 0.14"},
+      {:markup, "~> 0.1"},
+      {:markup_carve, "~> 0.1"},
+      {:markup_djot, "~> 0.1"},
+      {:markup_markdown, "~> 0.1"},
       {:phoenix_live_view, "~> 1.2"},
       {:tableau, "~> 0.31"},
       {:tableau_dev_server, "~> 0.1", only: :dev}

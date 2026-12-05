@@ -22,7 +22,7 @@ defmodule Pdx.Extensions.Metadata do
   defp description(%{description: description}, _engine, _document), do: description
 
   defp description(_post, engine, document) do
-    case document[:paragraph] do
+    case engine.body_paragraphs(document) do
       [paragraph | _] -> engine |> Pdx.Converter.text(paragraph) |> truncate_description()
       _ -> nil
     end
@@ -30,9 +30,9 @@ defmodule Pdx.Extensions.Metadata do
 
   defp image(%{image: image}, _engine, _document), do: image
 
-  defp image(_post, engine, document) do
+  defp image(_post, _engine, document) do
     case document[:image] do
-      [image | _] -> Pdx.full_url(engine.image_url(image))
+      [image | _] -> Pdx.full_url(image.url)
       _ -> nil
     end
   end

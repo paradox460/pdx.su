@@ -21,7 +21,7 @@ defmodule Pdx.Extensions.PregenAST do
             Map.merge(post, %{
               engine: engine,
               document: document,
-              renderer: fn _assigns -> engine.to_html!(document) end
+              renderer: fn _assigns -> Markup.to_html!(document) end
             })
         end
       end

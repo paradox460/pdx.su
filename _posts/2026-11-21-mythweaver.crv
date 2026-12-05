@@ -21,7 +21,7 @@ A little more than a year ago, I started playing with some locally hosted AI mod
 
 You either find or create a character card [^cc], and then you can start chatting with it. A good AI model will keep track of the conversation and context, and the chats will be reasonably realistic and authentic. You are still talking with a computer, and so there's a lot of hand-holding needed, but it's a remarkably fun chat experience. Adding multiple characters to a single chat takes it from a 1:1 with a character to a much more dynamic group chat. You can have the characters play off each other, have disagreements, and more. It quickly becomes similar to a DnD game with a good DM.
 
-[^cc]: There are _tons_ of character cards out there, for any imaginable niche, and whole websites that curate and cultivate them. But it's fun to make your own.
+[^cc]: There are /tons/ of character cards out there, for any imaginable niche, and whole websites that curate and cultivate them. But it's fun to make your own.
 
 SillyTavern also has an extensive community, who have written all sorts of plugins, scripts, and more. These do everything from enable sounds when you get a new message to manage long-term chat "memories" (more on that later).
 
@@ -103,7 +103,7 @@ The real "powerful" scripting system in Mythweaver uses Lua. Users can write Lua
 
 The lua runtime implements most of 5.3 fairly well, so tools like [MoonScript](https://moonscript.org/) can be used to generate scripts for use in Mythweaver.
 
-I won't pretend that this is a replacement for true extensibility; it isn't. Mythweaver has _no_ actual extensibility. Maybe in a later version I can figure out an extensions API. But as a replacement for macros? It's excellent.
+I won't pretend that this is a replacement for true extensibility; it isn't. Mythweaver has /no/ actual extensibility. Maybe in a later version I can figure out an extensions API. But as a replacement for macros? It's excellent.
 
 ### MCPs and Assistant mode
 
