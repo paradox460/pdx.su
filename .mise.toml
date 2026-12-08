@@ -12,6 +12,3 @@ pkl = "latest"
 [settings]
 experimental = true
 lockfile = true
-
-[settings.npm]
-bun = true

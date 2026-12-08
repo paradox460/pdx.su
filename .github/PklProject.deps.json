@@ -3,9 +3,9 @@
   "resolvedDependencies": {
     "package://pkg.pkl-lang.org/pkl-pantry/pkl.github.dependabotManagedActions@1": {
       "type": "remote",
-      "uri": "projectpackage://pkg.pkl-lang.org/pkl-pantry/pkl.github.dependabotManagedActions@1.1.13",
+      "uri": "projectpackage://pkg.pkl-lang.org/pkl-pantry/pkl.github.dependabotManagedActions@1.2.0",
       "checksums": {
-        "sha256": "9ec984b49554ff28d42e90da90ea5ae456e8e953ec45e5019c96f77c8bea8f06"
+        "sha256": "7d84de93b2bd577168b9c4ec86f67d368bed3f2ec1893a59b362dc8b0a5d7919"
       }
     },
     "package://pkg.pkl-lang.org/pkl-pantry/com.github.actions@1": {

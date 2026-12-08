@@ -1,22 +1,22 @@
-amends "package://github.com/jdx/hk/releases/download/v1.0.0/hk@1.0.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v1.0.0/hk@1.0.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
 
 local elixir_files = List("*.ex", "*.exs")
 
-local elixir_stage = (Step) {
+local elixir_step = (Step) {
   glob = elixir_files
   exclude = List("deps/**/*")
-  stage = glob
 }
 
 local linters = new Mapping<String, Step> {
   ["prettier"] = (Builtins.prettier) {
     batch = false
   }
-  ["mix compile"] = (elixir_stage) {
+  ["mix compile"] = (elixir_step) {
     check = "mix compile --warnings-as-errors --strict-warnings"
   }
-  ["mix format"] = (elixir_stage) {
+  ["mix format"] = (elixir_step) {
+    stage = elixir_files
     check = "mix format --check-formatted {{files}}"
     fix = "mix format {{files}}"
     depends = List("mix compile")
