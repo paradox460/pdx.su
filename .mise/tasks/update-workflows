@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 #MISE description="Generates all github workflow files from the pkl files in `.github/pkl-workflows`"
-#MISE tools=["pkl"]
+#MISE tools={pkl="latest"}
 #MISE sources=[".github/pkl-workflows/**/*.pkl"]
 #MISE outputs=[".github/workflows/*.yml"]
 #USAGE flag "-n --dry-run" help="Do not write files, just print each workflow to stdout"

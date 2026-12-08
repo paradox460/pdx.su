@@ -1,6 +1,6 @@
 #!/usr/bin/env fish
 #MISE description="Checks links in the site"
-#MISE tools=["elixir", "erlang"]
+#MISE tools={elixir="latest", erlang="latest"}
 #USAGE flag "-x --no-server" help="Do not start independent tableau server"
 
 if not set -q usage_no_server
