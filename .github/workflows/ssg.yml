@@ -17,7 +17,7 @@ jobs:
     - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       with:
         persist-credentials: false
-    - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5
+    - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5
       with:
         mise_toml: |-
           [settings]
@@ -52,7 +52,7 @@ jobs:
     - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       with:
         persist-credentials: false
-    - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5
+    - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5
       with:
         mise_toml: |-
           [settings]
@@ -98,7 +98,7 @@ jobs:
         path: _site/
         pattern: site-*
         merge-multiple: true
-    - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5
+    - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5
       with:
         mise_toml: |-
           [settings]
